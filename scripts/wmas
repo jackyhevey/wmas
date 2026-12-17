@@ -1,5 +1,5 @@
 #!/bin/bash
-# Launcher for the WMAS terminal tool. Safe to symlink into a PATH directory.
+# Rust launcher for WMAS. Safe to symlink into a directory on PATH.
 SOURCE="${BASH_SOURCE[0]}"
 while [ -L "$SOURCE" ]; do
   DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
@@ -7,4 +7,4 @@ while [ -L "$SOURCE" ]; do
   [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
 done
 ROOT="$(cd -P "$(dirname "$SOURCE")/.." && pwd)"
-exec env PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}" python3 -m wmas "$@"
+exec env CARGO_PROFILE_RELEASE_STRIP=none cargo run --quiet --release --manifest-path "$ROOT/Cargo.toml" -- "$@"

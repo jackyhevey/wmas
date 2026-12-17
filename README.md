@@ -46,7 +46,7 @@ certificate tampering and nothing to disable on the Mac.
 ## Requirements
 
 - macOS on Apple Silicon or Intel (developed and tested on macOS 15, Apple Silicon)
-- Python 3.9 or newer; only the standard library is used
+- Rust and Cargo (the launcher builds the WMAS binary on first use)
 - Go and git, once, to build the patched `ipatool`
 - An Apple ID that owns the apps you want; free apps can be claimed from the tool
 
@@ -119,7 +119,7 @@ The protocol details are in [docs/findings.md](docs/findings.md).
 
 ## Layout
 
-    wmas/                the tool: core.py (engine, no printing) and cli.py (terminal UI)
+    src/                 Rust engine and terminal UI
     scripts/             wmas launcher, build-ipatool.sh
     ipatool-fork/        our patches to ipatool and the pinned upstream commit
     docs/                protocol findings

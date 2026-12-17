@@ -7,6 +7,7 @@ bin/
 # Transient
 *.log
 .DS_Store
+target/
 
 # Upstream ipatool working clone (has its own .git). Pinned in ipatool-fork/UPSTREAM.
 ipatool-fork/src/
